@@ -40,17 +40,17 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 sm:px-6 lg:px-8 bg-zinc-950">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 sm:px-6 lg:px-8 bg-background">
       {/* Background effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-md flex flex-col items-center">
         {/* Logo */}
         <div className="flex items-center space-x-2 mb-8 select-none">
-          <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">
+          <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center text-foreground font-bold text-xl shadow-lg shadow-primary/20">
             A
           </div>
-          <span className="text-xl font-bold tracking-tight text-white">Aegis</span>
+          <span className="text-xl font-bold tracking-tight text-foreground">Aegis</span>
         </div>
 
         <div className="w-full p-8 rounded-2xl border border-border bg-card/50 backdrop-blur-md shadow-2xl">
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
               <div className="h-12 w-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center">
                 <CheckCircle2 className="h-6 w-6 text-green-400" />
               </div>
-              <h2 className="text-xl font-bold text-white">Check Your Email</h2>
+              <h2 className="text-xl font-bold text-foreground">Check Your Email</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 If an account exists with that email, we&apos;ve sent a password reset link. Please check your inbox and spam folder.
               </p>
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
           ) : (
             <>
               <div className="flex flex-col space-y-2 text-center mb-6">
-                <h1 className="text-2xl font-bold tracking-tight text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">
                   Forgot Password
                 </h1>
                 <p className="text-sm text-muted-foreground">
@@ -127,7 +127,7 @@ export default function ForgotPasswordPage() {
               <div className="mt-6 text-center">
                 <a
                   href="/login"
-                  className="text-sm text-muted-foreground hover:text-white inline-flex items-center"
+                  className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 mr-1" />
                   Back to Sign In

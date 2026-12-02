@@ -58,14 +58,14 @@ export default function ResetPasswordPage() {
   // No token state
   if (!token) {
     return (
-      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 bg-zinc-950">
+      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 bg-background">
         <div className="relative z-10 w-full max-w-md flex flex-col items-center">
           <div className="w-full p-8 rounded-2xl border border-border bg-card/50 backdrop-blur-md shadow-2xl">
             <div className="flex flex-col items-center space-y-4 text-center">
               <div className="h-12 w-12 rounded-full bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
                 <AlertTriangle className="h-6 w-6 text-yellow-400" />
               </div>
-              <h2 className="text-xl font-bold text-white">Invalid Link</h2>
+              <h2 className="text-xl font-bold text-foreground">Invalid Link</h2>
               <p className="text-sm text-muted-foreground">
                 This password reset link is invalid or has expired. Please request a new one.
               </p>
@@ -80,17 +80,17 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 sm:px-6 lg:px-8 bg-zinc-950">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-12 px-4 sm:px-6 lg:px-8 bg-background">
       {/* Background effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-md flex flex-col items-center">
         {/* Logo */}
         <div className="flex items-center space-x-2 mb-8 select-none">
-          <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">
+          <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center text-foreground font-bold text-xl shadow-lg shadow-primary/20">
             A
           </div>
-          <span className="text-xl font-bold tracking-tight text-white">Aegis</span>
+          <span className="text-xl font-bold tracking-tight text-foreground">Aegis</span>
         </div>
 
         <div className="w-full p-8 rounded-2xl border border-border bg-card/50 backdrop-blur-md shadow-2xl">
@@ -99,13 +99,13 @@ export default function ResetPasswordPage() {
               <div className="h-12 w-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center">
                 <CheckCircle2 className="h-6 w-6 text-green-400" />
               </div>
-              <h2 className="text-xl font-bold text-white">Password Reset</h2>
+              <h2 className="text-xl font-bold text-foreground">Password Reset</h2>
               <p className="text-sm text-muted-foreground">
                 Your password has been reset successfully. You can now sign in with your new password.
               </p>
               <a
                 href="/login"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors mt-2"
+                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-foreground hover:bg-primary/90 transition-colors mt-2"
               >
                 Sign In
               </a>
@@ -113,7 +113,7 @@ export default function ResetPasswordPage() {
           ) : (
             <>
               <div className="flex flex-col space-y-2 text-center mb-6">
-                <h1 className="text-2xl font-bold tracking-tight text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">
                   Reset Password
                 </h1>
                 <p className="text-sm text-muted-foreground">
@@ -146,7 +146,7 @@ export default function ResetPasswordPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-2.5 text-muted-foreground hover:text-white"
+                      className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>

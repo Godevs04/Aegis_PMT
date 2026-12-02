@@ -68,7 +68,7 @@ export default function WorkspaceDashboardPage() {
         <div className="lg:col-span-2 rounded-xl border border-border bg-card/50 overflow-hidden">
           <div className="px-5 py-4 border-b border-border flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Project Health</h2>
-            <Link href="/projects" className="text-[10px] text-primary hover:underline">View all</Link>
+            <Link href="/projects" className="text-xs text-primary hover:underline">View all</Link>
           </div>
           <div className="divide-y divide-border/50">
             {projectHealth.length === 0 ? (
@@ -86,7 +86,7 @@ export default function WorkspaceDashboardPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-medium text-foreground truncate">{project.name}</p>
-                      <span className="text-[10px] font-mono text-muted-foreground">{project.prefix}</span>
+                      <span className="text-xs font-mono text-muted-foreground">{project.prefix}</span>
                     </div>
                     {/* Progress bar */}
                     <div className="flex items-center gap-2 mt-1">
@@ -96,7 +96,7 @@ export default function WorkspaceDashboardPage() {
                           style={{ width: `${project.progress}%` }}
                         />
                       </div>
-                      <span className="text-[10px] text-muted-foreground w-8 text-right">{project.progress}%</span>
+                      <span className="text-xs text-muted-foreground w-8 text-right">{project.progress}%</span>
                     </div>
                   </div>
                   <StatusBadge status={project.status} />
@@ -117,7 +117,7 @@ export default function WorkspaceDashboardPage() {
             ) : (
               activities.map((activity) => (
                 <div key={activity._id} className="flex items-start gap-2.5">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0 mt-0.5">
+                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary shrink-0 mt-0.5">
                     {activity.userId?.name?.charAt(0) || '?'}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -133,7 +133,7 @@ export default function WorkspaceDashboardPage() {
                         <span className="text-foreground"> &ldquo;{activity.details.title}&rdquo;</span>
                       )}
                     </p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {new Date(activity.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
@@ -154,7 +154,7 @@ function StatMini({ label, value, icon: Icon, color }: { label: string; value: n
     <div className="p-3 rounded-lg border border-border bg-card/50 text-center">
       <Icon className={`h-4 w-4 mx-auto mb-1 ${color}`} />
       <p className={`text-lg font-bold ${color}`}>{value}</p>
-      <p className="text-[9px] text-muted-foreground uppercase tracking-wider">{label}</p>
+      <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
     </div>
   );
 }
@@ -169,7 +169,7 @@ function StatusBadge({ status }: { status: string }) {
   };
   const c = config[status] || config.active;
   return (
-    <span className={`px-2 py-0.5 rounded-full text-[9px] font-medium ${c.color} ${c.bg}`}>
+    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${c.color} ${c.bg}`}>
       {c.label}
     </span>
   );

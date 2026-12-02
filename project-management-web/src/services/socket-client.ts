@@ -1,7 +1,23 @@
 import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '@/store/auth-store';
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:5000';
+function resolveSocketUrl(): string {
+  if (process.env.NEXT_PUBLIC_WS_URL) {
+    return process.env.NEXT_PUBLIC_WS_URL;
+  }
+
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (apiUrl?.startsWith('http')) {
+    return apiUrl.replace(/\/api\/?$/, '');
+  }
+
+  // Same-origin home-lab / relative API path (e.g. NEXT_PUBLIC_API_URL=/api)
+  if (typeof window !== 'undefined') {
+    return window.location.origin;
+  }
+
+  return 'http://localhost:5002';
+}
 
 let socket: Socket | null = null;
 
@@ -15,7 +31,7 @@ export function getSocket(): Socket | null {
   const token = useAuthStore.getState().accessToken;
   if (!token) return null;
 
-  socket = io(SOCKET_URL, {
+  socket = io(resolveSocketUrl(), {
     auth: { token },
     transports: ['websocket', 'polling'],
     autoConnect: true,

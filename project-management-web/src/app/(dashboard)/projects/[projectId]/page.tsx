@@ -75,7 +75,7 @@ export default function ProjectBoardPage() {
               </div>
               <div className="min-w-0">
                 <h1 className="text-sm font-semibold text-foreground truncate">{project.name}</h1>
-                <p className="text-[10px] font-mono text-muted-foreground">{project.prefix}</p>
+                <p className="font-mono text-xs text-muted-foreground">{project.prefix}</p>
               </div>
             </div>
           </div>

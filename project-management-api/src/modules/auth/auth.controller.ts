@@ -5,13 +5,29 @@ import AppError from '../../shared/utils/appError';
 
 const authService = new AuthService();
 
-// Helper to configure refresh token cookie options
+// Helper to configure refresh token cookie options.
+// Home-lab same-origin (nginx reverse proxy) should use COOKIE_SAME_SITE=lax.
 const getCookieOptions = (rememberMe = false) => {
   const isProd = process.env.NODE_ENV === 'production';
+  const sameSiteEnv = (process.env.COOKIE_SAME_SITE || '').toLowerCase();
+  const sameSite = (
+    sameSiteEnv === 'none' || sameSiteEnv === 'lax' || sameSiteEnv === 'strict'
+      ? sameSiteEnv
+      : isProd
+        ? 'none'
+        : 'lax'
+  ) as 'none' | 'lax' | 'strict';
+  const secure =
+    process.env.COOKIE_SECURE === 'true'
+      ? true
+      : process.env.COOKIE_SECURE === 'false'
+        ? false
+        : isProd || sameSite === 'none';
+
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: (isProd ? 'none' : 'lax') as 'none' | 'lax',
+    secure,
+    sameSite,
     maxAge: rememberMe
       ? 30 * 24 * 60 * 60 * 1000 // 30 days
       : 24 * 60 * 60 * 1000, // 1 day
@@ -86,8 +102,9 @@ export class AuthController {
    */
   async logout(_req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      // Clear Cookie
-      res.clearCookie('refreshToken', getCookieOptions());
+      // Clear Cookie (omit maxAge — Express 5 deprecates it on clearCookie)
+      const { maxAge: _maxAge, ...clearOpts } = getCookieOptions();
+      res.clearCookie('refreshToken', clearOpts);
 
       sendResponse({
         res,

@@ -4,44 +4,66 @@ import React, { useState } from 'react';
 import { Bell, Check, Inbox } from 'lucide-react';
 import {
   useNotificationsQuery,
-  useMarkNotificationReadMutation,
-  useMarkAllNotificationsReadMutation,
-} from '@/hooks/use-activities';
+  useUnreadCountQuery,
+  useMarkReadMutation,
+  useMarkAllReadMutation,
+} from '@/hooks/use-notifications';
+
+type NotificationItem = {
+  _id: string;
+  isRead: boolean;
+  type?: string;
+  title?: string;
+  message?: string;
+  createdAt: string;
+  actorId?: { name?: string };
+};
 
 export function NotificationBell() {
-  const { data: notifications, isLoading } = useNotificationsQuery();
-  const markReadMutation = useMarkNotificationReadMutation();
-  const markAllReadMutation = useMarkAllNotificationsReadMutation();
+  const { data: listResponse, isLoading } = useNotificationsQuery(1, 20);
+  const { data: unreadCount = 0 } = useUnreadCountQuery();
+  const markReadMutation = useMarkReadMutation();
+  const markAllReadMutation = useMarkAllReadMutation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const unreadNotifications = notifications?.filter((n) => !n.isRead) || [];
-  const unreadCount = unreadNotifications.length;
+  const notifications: NotificationItem[] =
+    listResponse?.data?.notifications ||
+    listResponse?.data ||
+    listResponse?.notifications ||
+    [];
+
+  const items = Array.isArray(notifications) ? notifications : [];
 
   return (
     <div className="relative">
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 rounded-full border border-border bg-zinc-900/60 hover:bg-zinc-800 text-muted-foreground hover:text-white transition-colors"
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        className="relative flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         disabled={isLoading}
+        title="Notifications"
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary rounded-full flex items-center justify-center text-[9px] font-bold text-white leading-none scale-90">
-            {unreadCount}
+          <span className="absolute right-1 top-1 flex h-2.5 min-w-[10px] items-center justify-center rounded-full bg-primary px-0.5 text-[8px] font-bold text-primary-foreground">
+            {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-30" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-zinc-900 p-2.5 shadow-2xl z-40">
-            <div className="flex items-center justify-between px-2 pb-2 border-b border-border">
-              <span className="text-xs font-bold text-white">Notifications</span>
+          <div className="fixed inset-0 z-30" onClick={() => setIsOpen(false)} aria-hidden />
+          <div className="absolute right-0 z-40 mt-2 w-80 rounded-xl border border-border bg-card p-2.5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border px-2 pb-2">
+              <span className="text-xs font-bold text-foreground">Notifications</span>
               {unreadCount > 0 && (
                 <button
+                  type="button"
                   onClick={() => markAllReadMutation.mutate()}
-                  className="text-[10px] text-primary hover:underline font-semibold"
+                  className="text-xs font-semibold text-primary hover:underline"
                   disabled={markAllReadMutation.isPending}
                 >
                   Mark all read
@@ -49,50 +71,63 @@ export function NotificationBell() {
               )}
             </div>
 
-            <div className="max-h-72 overflow-y-auto mt-2 space-y-1">
-              {!notifications || notifications.length === 0 ? (
+            <div className="mt-2 max-h-72 space-y-1 overflow-y-auto">
+              {items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
-                  <Inbox className="h-8 w-8 opacity-20 mb-2" />
+                  <Inbox className="mb-2 h-8 w-8 opacity-20" />
                   <span className="text-xs">No notifications yet</span>
                 </div>
               ) : (
-                notifications.map((notification) => {
-                  let alertText = '';
-                  if (notification.type === 'TASK_ASSIGNED') {
-                    alertText = `assigned you a task.`;
-                  } else if (notification.type === 'COMMENT_ADDED') {
-                    alertText = `commented on your task.`;
-                  } else {
-                    alertText = `triggered an action.`;
-                  }
+                items.map((notification) => {
+                  const alertText =
+                    notification.message ||
+                    notification.title ||
+                    (notification.type === 'TASK_ASSIGNED'
+                      ? 'assigned you a task.'
+                      : notification.type === 'COMMENT_ADDED'
+                        ? 'commented on your task.'
+                        : 'triggered an action.');
 
                   return (
                     <div
                       key={notification._id}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => {
                         if (!notification.isRead) {
                           markReadMutation.mutate(notification._id);
                         }
                       }}
-                      className={`flex items-start justify-between p-2 rounded-lg text-xs transition-colors cursor-pointer ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !notification.isRead) {
+                          markReadMutation.mutate(notification._id);
+                        }
+                      }}
+                      className={`flex cursor-pointer items-start justify-between rounded-lg p-2 text-xs transition-colors ${
                         notification.isRead
-                          ? 'hover:bg-zinc-800/40 text-zinc-400'
-                          : 'bg-primary/5 hover:bg-primary/10 text-white font-medium'
+                          ? 'text-muted-foreground hover:bg-secondary/60'
+                          : 'bg-primary/5 font-medium text-foreground hover:bg-primary/10'
                       }`}
                     >
                       <div className="space-y-0.5 truncate pr-2">
                         <p className="truncate">
-                          <strong className="text-zinc-200">{notification.actorId?.name}</strong>{' '}
-                          {alertText}
+                          {notification.actorId?.name ? (
+                            <>
+                              <strong className="text-foreground">{notification.actorId.name}</strong>{' '}
+                              {alertText}
+                            </>
+                          ) : (
+                            alertText
+                          )}
                         </p>
-                        <span className="text-[9px] text-muted-foreground block">
+                        <span className="block text-xs text-muted-foreground">
                           {new Date(notification.createdAt).toLocaleDateString()}
                         </span>
                       </div>
                       {!notification.isRead && (
-                        <button className="p-1 rounded hover:bg-zinc-800 text-primary self-center shrink-0">
+                        <span className="shrink-0 self-center rounded p-1 text-primary">
                           <Check className="h-3.5 w-3.5" />
-                        </button>
+                        </span>
                       )}
                     </div>
                   );

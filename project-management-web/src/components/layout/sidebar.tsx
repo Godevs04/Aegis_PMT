@@ -21,6 +21,7 @@ import { useSidebar } from './sidebar-context';
 import { WorkspaceSwitcher } from './workspace-switcher';
 import { useAuthStore } from '@/store/auth-store';
 import { apiClient } from '@/services/api-client';
+import { openCommandPalette } from '@/components/command-palette';
 
 interface NavItem {
   label: string;
@@ -90,11 +91,8 @@ export function Sidebar() {
         {/* Search trigger */}
         <div className="px-3 pt-3">
           <button
-            onClick={() => {
-              // Will trigger command palette (Task 14)
-              const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true });
-              document.dispatchEvent(event);
-            }}
+            type="button"
+            onClick={() => openCommandPalette()}
             className={`
               flex items-center w-full rounded-md border border-border bg-secondary/50
               text-muted-foreground text-xs hover:bg-secondary hover:text-foreground
@@ -106,7 +104,7 @@ export function Sidebar() {
             {!isCollapsed && (
               <>
                 <span className="flex-1 text-left">Search...</span>
-                <kbd className="text-[10px] text-muted-foreground/60 bg-background px-1 rounded border border-border">
+                <kbd className="rounded border border-border bg-background px-1 text-xs text-muted-foreground/60">
                   ⌘K
                 </kbd>
               </>

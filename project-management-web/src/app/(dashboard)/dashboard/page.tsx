@@ -104,7 +104,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-2 rounded-xl border border-border bg-card/50 overflow-hidden">
           <div className="px-5 py-4 border-b border-border flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">My Tasks</h2>
-            <Link href="/tasks" className="text-[10px] text-primary hover:underline">
+            <Link href="/tasks" className="text-xs text-primary hover:underline">
               View all
             </Link>
           </div>
@@ -131,21 +131,21 @@ export default function DashboardPage() {
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-foreground truncate">{task.title}</p>
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {project?.prefix && `${project.prefix}-${task.taskNumber}`}
                         {project?.name && ` · ${project.name}`}
                       </p>
                     </div>
                     {priority && (
                       <span
-                        className="text-[10px] font-medium shrink-0"
+                        className="text-xs font-medium shrink-0"
                         style={{ color: priority.color }}
                       >
                         {priority.name}
                       </span>
                     )}
                     {task.dueDate && (
-                      <span className={`text-[10px] shrink-0 ${isOverdue ? 'text-red-400' : 'text-muted-foreground'}`}>
+                      <span className={`text-xs shrink-0 ${isOverdue ? 'text-red-400' : 'text-muted-foreground'}`}>
                         {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                       </span>
                     )}
@@ -160,7 +160,7 @@ export default function DashboardPage() {
         <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
           <div className="px-5 py-4 border-b border-border flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Recent Activity</h2>
-            <Link href="/activity" className="text-[10px] text-primary hover:underline">
+            <Link href="/activity" className="text-xs text-primary hover:underline">
               View all
             </Link>
           </div>
@@ -172,7 +172,7 @@ export default function DashboardPage() {
             ) : (
               activities.map((activity) => (
                 <div key={activity._id} className="flex items-start gap-2.5">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary shrink-0 mt-0.5">
+                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary shrink-0 mt-0.5">
                     {activity.userId?.name?.charAt(0) || <Activity className="h-3 w-3" />}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                         <span className="text-muted-foreground"> — {activity.details.title}</span>
                       )}
                     </p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {new Date(activity.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
@@ -214,7 +214,7 @@ function StatCard({
   return (
     <div className="p-4 rounded-xl border border-border bg-card/50">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">{label}</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">{label}</span>
         <div className={`h-7 w-7 rounded-lg ${bgColor} flex items-center justify-center`}>
           <Icon className={`h-3.5 w-3.5 ${color}`} />
         </div>

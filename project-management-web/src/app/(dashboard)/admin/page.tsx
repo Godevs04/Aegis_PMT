@@ -150,7 +150,7 @@ export default function AdminPage() {
               <TrendingUp className="h-4 w-4 text-green-400" />
             </div>
             <p className="text-2xl font-bold text-foreground">{analytics.users.total}</p>
-            <p className="text-[10px] text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               +{analytics.users.newLast7d} this week · +{analytics.users.newLast30d} this month
             </p>
           </div>
@@ -160,7 +160,7 @@ export default function AdminPage() {
               <CheckSquare className="h-4 w-4 text-amber-400" />
             </div>
             <p className="text-2xl font-bold text-foreground">{analytics.tasks.createdLast7d}</p>
-            <p className="text-[10px] text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Created · {analytics.tasks.completedLast7d} completed
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function AdminPage() {
               <Server className="h-4 w-4 text-primary" />
             </div>
             <p className="text-2xl font-bold text-foreground">{analytics.activityLast7d}</p>
-            <p className="text-[10px] text-muted-foreground mt-1">Total platform actions</p>
+            <p className="text-xs text-muted-foreground mt-1">Total platform actions</p>
           </div>
         </div>
       )}
@@ -193,7 +193,7 @@ export default function AdminPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border bg-secondary/30 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b border-border bg-secondary/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 <th className="px-5 py-2.5 text-left">User</th>
                 <th className="px-5 py-2.5 text-left">Email</th>
                 <th className="px-5 py-2.5 text-center">Verified</th>
@@ -209,7 +209,7 @@ export default function AdminPage() {
                     <div className="flex items-center gap-2">
                       <Avatar className="h-7 w-7">
                         <AvatarImage src={u.avatarUrl} alt={u.name} />
-                        <AvatarFallback className="bg-primary/10 text-[10px] font-bold text-primary">
+                        <AvatarFallback className="bg-primary/10 text-xs font-bold text-primary">
                           {u.name.charAt(0).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
@@ -218,12 +218,12 @@ export default function AdminPage() {
                   </td>
                   <td className="px-5 py-3 text-xs text-muted-foreground">{u.email}</td>
                   <td className="px-5 py-3 text-center">
-                    <span className={`text-[10px] font-medium ${u.isVerified ? 'text-green-400' : 'text-red-400'}`}>
+                    <span className={`text-xs font-medium ${u.isVerified ? 'text-green-400' : 'text-red-400'}`}>
                       {u.isVerified ? 'Yes' : 'No'}
                     </span>
                   </td>
                   <td className="px-5 py-3 text-center">
-                    <span className={`text-[10px] font-medium ${u.isOnboardingComplete ? 'text-green-400' : 'text-yellow-400'}`}>
+                    <span className={`text-xs font-medium ${u.isOnboardingComplete ? 'text-green-400' : 'text-yellow-400'}`}>
                       {u.isOnboardingComplete ? 'Yes' : 'No'}
                     </span>
                   </td>
@@ -233,7 +233,7 @@ export default function AdminPage() {
                   <td className="px-5 py-3 text-right">
                     <button
                       onClick={() => handleSuspend(u._id)}
-                      className="text-[10px] text-destructive hover:underline inline-flex items-center gap-1"
+                      className="text-xs text-destructive hover:underline inline-flex items-center gap-1"
                     >
                       <UserX className="h-3 w-3" />
                       Suspend
@@ -250,7 +250,7 @@ export default function AdminPage() {
 
         {/* Pagination */}
         <div className="px-5 py-3 border-t border-border flex items-center justify-between">
-          <span className="text-[10px] text-muted-foreground">{usersMeta.total} users total</span>
+          <span className="text-xs text-muted-foreground">{usersMeta.total} users total</span>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" className="h-7 w-7 p-0" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage <= 1}>
               <ChevronLeft className="h-3.5 w-3.5" />
@@ -273,7 +273,7 @@ function MiniStat({ icon: Icon, label, value, color }: { icon: React.ElementType
     <div className="p-3 rounded-lg border border-border bg-card/50 text-center">
       <Icon className={`h-4 w-4 mx-auto mb-1 ${color}`} />
       <p className={`text-lg font-bold ${color}`}>{value}</p>
-      <p className="text-[9px] text-muted-foreground uppercase tracking-wider">{label}</p>
+      <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
     </div>
   );
 }
