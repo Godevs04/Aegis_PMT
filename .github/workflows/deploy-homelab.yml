@@ -1,0 +1,48 @@
+# Deploy to home-lab after CI succeeds on main (Kevin self-hosted runner).
+# Same idea as SanaFathima Kevin deploy: runs on the lab machine itself.
+
+name: Deploy Homelab
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-homelab-aegis
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy on Kevin
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: [self-hosted, kevin]
+    steps:
+      - name: Pull latest and rebuild Compose stack
+        env:
+          HOMELAB_DIR: ${{ vars.AEGIS_HOMELAB_DIR }}
+          AEGIS_HEALTH_URL: ${{ vars.AEGIS_HEALTH_URL }}
+        run: |
+          set -euo pipefail
+          HOMELAB_DIR="${HOMELAB_DIR:-/opt/homelab/Agies_PMT}"
+          export HOMELAB_DIR
+          export AEGIS_HEALTH_URL="${AEGIS_HEALTH_URL:-http://127.0.0.1:8080/health}"
+
+          if [ ! -d "$HOMELAB_DIR/.git" ]; then
+            echo "Missing git clone at $HOMELAB_DIR"
+            echo "On Kevin:"
+            echo "  sudo mkdir -p /opt/homelab && sudo chown \"\$USER\" /opt/homelab"
+            echo "  git clone https://github.com/Godevs04/Agies_PMT.git \"$HOMELAB_DIR\""
+            echo "  cp \"$HOMELAB_DIR/project-management-api/.env.production.example\" \\"
+            echo "     \"$HOMELAB_DIR/project-management-api/.env.production\""
+            echo "  # edit .env.production, then: cd \"$HOMELAB_DIR\" && docker compose up -d --build"
+            exit 1
+          fi
+
+          cd "$HOMELAB_DIR"
+          bash deploy/homelab-update.sh

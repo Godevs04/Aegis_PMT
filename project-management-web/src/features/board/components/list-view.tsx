@@ -113,12 +113,12 @@ export function ListView({ projectId, projectPrefix, onTaskClick }: ListViewProp
           <div className="h-4 w-px bg-border" />
           {/* Move to status */}
           <div className="flex items-center gap-1">
-            <span className="text-[10px] text-muted-foreground">Move to:</span>
+            <span className="text-xs text-muted-foreground">Move to:</span>
             {statuses.slice(0, 4).map((s) => (
               <button
                 key={s._id}
                 onClick={() => handleBulkStatusChange(s._id)}
-                className="flex items-center gap-1 px-2 py-1 rounded text-[10px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                className="flex items-center gap-1 px-2 py-1 rounded text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
                 title={s.name}
               >
                 <div className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
@@ -144,7 +144,7 @@ export function ListView({ projectId, projectPrefix, onTaskClick }: ListViewProp
       )}
 
       {/* Header row */}
-      <div className="flex items-center gap-3 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border">
+      <div className="flex items-center gap-3 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border">
         <input
           type="checkbox"
           checked={selectedTasks.size === tasks.length && tasks.length > 0}
@@ -178,7 +178,7 @@ export function ListView({ projectId, projectPrefix, onTaskClick }: ListViewProp
               )}
               <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: status.color }} />
               <span className="text-xs font-semibold text-foreground">{status.name}</span>
-              <span className="text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded-full">
+              <span className="text-xs text-muted-foreground bg-secondary px-1.5 py-0.5 rounded-full">
                 {sectionTasks.length}
               </span>
             </button>
@@ -187,7 +187,7 @@ export function ListView({ projectId, projectPrefix, onTaskClick }: ListViewProp
             {!isCollapsed && (
               <div>
                 {sectionTasks.length === 0 ? (
-                  <div className="px-10 py-3 text-[10px] text-muted-foreground/50">
+                  <div className="px-10 py-3 text-xs text-muted-foreground/50">
                     No tasks in this status
                   </div>
                 ) : (

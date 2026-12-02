@@ -36,7 +36,7 @@ export function KanbanColumn({ status, tasks, projectPrefix, onTaskClick, onQuic
             style={{ backgroundColor: status.color }}
           />
           <h3 className="text-xs font-semibold text-foreground">{status.name}</h3>
-          <span className="text-[10px] text-muted-foreground bg-secondary px-1.5 py-0.5 rounded-full font-medium">
+          <span className="text-xs text-muted-foreground bg-secondary px-1.5 py-0.5 rounded-full font-medium">
             {tasks.length}
           </span>
         </div>
@@ -70,7 +70,7 @@ export function KanbanColumn({ status, tasks, projectPrefix, onTaskClick, onQuic
 
         {/* Empty column placeholder */}
         {tasks.length === 0 && !isOver && (
-          <div className="flex items-center justify-center h-24 text-[10px] text-muted-foreground/50 border border-dashed border-border rounded-lg">
+          <div className="flex items-center justify-center h-24 text-xs text-muted-foreground/50 border border-dashed border-border rounded-lg">
             Drop tasks here
           </div>
         )}

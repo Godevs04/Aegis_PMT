@@ -36,7 +36,7 @@ Tokens are obtained via \`POST /api/auth/login\` and refreshed via \`POST /api/a
   },
   servers: [
     { url: 'http://localhost:5002', description: 'Local Development' },
-    { url: 'https://api.aegis.dev', description: 'Production' },
+    { url: 'http://localhost:8080', description: 'Home-lab (nginx same-origin)' },
   ],
   tags: [
     { name: 'Auth', description: 'Authentication & session management' },

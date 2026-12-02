@@ -25,31 +25,48 @@ Database: existing MongoDB Atlas **Dev** URI (first prod cut).
 | [project-management-web/Dockerfile](../../project-management-web/Dockerfile) | Web image |
 | [project-management-api/.env.production.example](../../project-management-api/.env.production.example) | env template |
 
-## Steps on the lab host
+## GitHub CI / CD (Kevin home-lab)
 
-1. Install Docker Engine + Compose plugin.
-2. Clone repo and create env:
+| Workflow | When | Runner | What |
+|----------|------|--------|------|
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Every PR + push to `main` | `ubuntu-latest` | Web lint + build, API `tsc` build |
+| [`.github/workflows/deploy-homelab.yml`](../../.github/workflows/deploy-homelab.yml) | After CI succeeds on `main` push (merge) | `[self-hosted, kevin]` | `git reset --hard origin/main` + `docker compose up -d --build` + health |
+
+Optional repo **Variables** (Settings → Variables):
+
+- `AEGIS_HOMELAB_DIR` — default `/opt/homelab/Agies_PMT`
+- `AEGIS_HEALTH_URL` — default `http://127.0.0.1:8080/health`
+
+### One-time Kevin setup
+
+1. Install Docker + a GitHub Actions **self-hosted** runner with labels `self-hosted` and `kevin` (same as SanaFathima).
+2. Clone and env:
 
 ```bash
+sudo mkdir -p /opt/homelab && sudo chown "$USER" /opt/homelab
+git clone https://github.com/Godevs04/Agies_PMT.git /opt/homelab/Agies_PMT
+cd /opt/homelab/Agies_PMT
 cp project-management-api/.env.production.example project-management-api/.env.production
-# Fill MONGODB_URI (Dev DB), JWT secrets, Cloudinary, SMTP
-# Keep COOKIE_SAME_SITE=lax and COOKIE_SECURE=false for HTTP
+# Fill MONGODB_URI (Dev DB), JWT, Cloudinary, SMTP
+# COOKIE_SAME_SITE=lax, COOKIE_SECURE=false for HTTP lab
 # FRONTEND_URL=http://<lab-host>:8080,http://localhost:8080
-```
-
-3. Build & start:
-
-```bash
 docker compose up -d --build
 ```
 
-4. Verify:
+3. After that, every merge to `main` that passes CI auto-deploys via `deploy/homelab-update.sh`.
+
+Manual update on Kevin:
 
 ```bash
-curl -s http://localhost:8080/health
-open http://localhost:8080/login
+bash /opt/homelab/Agies_PMT/deploy/homelab-update.sh
 ```
 
+## Steps on the lab host (manual)
+
+1. Install Docker Engine + Compose plugin.
+2. Clone repo and create env (see Kevin setup above).
+3. Build & start: `docker compose up -d --build`
+4. Verify: `curl -s http://localhost:8080/health`
 5. Optional port override: `AEGIS_HTTP_PORT=80 docker compose up -d`
 
 ## Local (non-Docker) prod-like

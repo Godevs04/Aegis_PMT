@@ -65,7 +65,7 @@ export function KanbanCard({ task, projectPrefix, onClick }: KanbanCardProps) {
     >
       {/* Top: Task number + Priority dot */}
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[10px] font-mono text-muted-foreground">
+        <span className="text-xs font-mono text-muted-foreground">
           {projectPrefix ? `${projectPrefix}-${task.taskNumber}` : `#${task.taskNumber}`}
         </span>
         <div className={`h-2 w-2 rounded-full ${priorityIndicator.color}`} title={priorityIndicator.label} />
@@ -82,14 +82,14 @@ export function KanbanCard({ task, projectPrefix, onClick }: KanbanCardProps) {
           {task.labels.slice(0, 3).map((label) => (
             <span
               key={label._id}
-              className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium"
+              className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium"
               style={{ backgroundColor: `${label.color}20`, color: label.color }}
             >
               {label.name}
             </span>
           ))}
           {task.labels.length > 3 && (
-            <span className="text-[9px] text-muted-foreground">+{task.labels.length - 3}</span>
+            <span className="text-xs text-muted-foreground">+{task.labels.length - 3}</span>
           )}
         </div>
       )}
@@ -120,7 +120,7 @@ export function KanbanCard({ task, projectPrefix, onClick }: KanbanCardProps) {
         {/* Due date */}
         {task.dueDate && (
           <span
-            className={`flex items-center gap-0.5 text-[10px] ${
+            className={`flex items-center gap-0.5 text-xs ${
               isOverdue ? 'text-red-400' : 'text-muted-foreground'
             }`}
           >
@@ -131,7 +131,7 @@ export function KanbanCard({ task, projectPrefix, onClick }: KanbanCardProps) {
 
         {/* Time estimate */}
         {!task.dueDate && task.estimatedHours && (
-          <span className="flex items-center gap-0.5 text-[10px] text-muted-foreground">
+          <span className="flex items-center gap-0.5 text-xs text-muted-foreground">
             <Clock className="h-2.5 w-2.5" />
             {task.estimatedHours}h
           </span>

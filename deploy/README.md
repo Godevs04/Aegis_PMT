@@ -27,6 +27,13 @@ docker compose up -d --build
 App: `http://localhost:8080`  
 Health: `http://localhost:8080/health`
 
+## CI / CD
+
+- **PRs:** GitHub Actions `CI` — web lint + build, API TypeScript build.
+- **Merge to `main`:** after CI passes, `Deploy Homelab` runs on the Kevin self-hosted runner and executes [`homelab-update.sh`](./homelab-update.sh).
+
+See [Notes/Final_Readiness/DEPLOY_HOMELAB.md](../Notes/Final_Readiness/DEPLOY_HOMELAB.md).
+
 ## Notes
 
 - Frontend is built with `NEXT_PUBLIC_API_URL=/api` so browser calls stay same-origin.

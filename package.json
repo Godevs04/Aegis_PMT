@@ -9,7 +9,9 @@
     "lint:web": "npm run lint --prefix project-management-web",
     "typecheck:api": "npm run build --prefix project-management-api",
     "build:api": "npm run build --prefix project-management-api",
-    "build:web": "npm run build --prefix project-management-web"
+    "build:web": "npm run build --prefix project-management-web",
+    "ci:web": "npm run lint --prefix project-management-web -- --max-warnings=0 && npm run build --prefix project-management-web",
+    "ci:api": "npm run build --prefix project-management-api"
   },
   "devDependencies": {
     "husky": "^9.1.7",

@@ -49,7 +49,7 @@ export function ListRow({ task, projectPrefix, isSelected, onSelect, onClick }: 
       />
 
       {/* Task number */}
-      <span className="text-[10px] font-mono text-muted-foreground w-16 shrink-0">
+      <span className="text-xs font-mono text-muted-foreground w-16 shrink-0">
         {projectPrefix ? `${projectPrefix}-${task.taskNumber}` : `#${task.taskNumber}`}
       </span>
 
@@ -66,7 +66,7 @@ export function ListRow({ task, projectPrefix, isSelected, onSelect, onClick }: 
       </span>
 
       {/* Priority */}
-      <span className={`text-[10px] font-medium w-16 text-right shrink-0 ${PRIORITY_COLORS[prioritySlug]}`}>
+      <span className={`text-xs font-medium w-16 text-right shrink-0 ${PRIORITY_COLORS[prioritySlug]}`}>
         {priorityObj?.name || '—'}
       </span>
 
@@ -93,7 +93,7 @@ export function ListRow({ task, projectPrefix, isSelected, onSelect, onClick }: 
 
       {/* Due date */}
       <span
-        className={`flex items-center gap-1 text-[10px] w-20 justify-end shrink-0 ${
+        className={`flex items-center gap-1 text-xs w-20 justify-end shrink-0 ${
           isOverdue ? 'text-red-400' : 'text-muted-foreground'
         }`}
       >

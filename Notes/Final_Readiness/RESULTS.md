@@ -52,8 +52,13 @@ Passed:
 | Item | Severity | Notes |
 |------|----------|-------|
 | Docker not verified on this workstation | Medium | Run `docker compose up -d --build` on the home-lab host |
-| Hard navigation remounts AuthProvider | Low | Brief “LOADING AEGIS SESSION…” on full page loads; client-side nav is fine |
 | Search min length 2 | Info | Expected 400 for 1-char queries |
 | Tasks require `workspaceId` | Info | Validation enforced |
-| OpenAPI still mentions `api.aegis.dev` | Low | Placeholder; not used by home-lab |
-| Some dense UI still uses compact type on board cards | Low | Dashboard/admin captions bumped to `text-xs` |
+
+## Follow-up polish (post readiness)
+
+| Item | Status |
+|------|--------|
+| Session soft-restore via `sessionStorage` (reduces hard-nav loader flash) | Done |
+| OpenAPI servers → local + home-lab `:8080` | Done |
+| Board view typography `text-[9px]/[10px]` → `text-xs` | Done |

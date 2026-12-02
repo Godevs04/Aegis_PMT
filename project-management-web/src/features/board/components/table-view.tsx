@@ -67,7 +67,7 @@ export function TableView({ projectId, projectPrefix, onTaskClick }: TableViewPr
         accessorKey: 'taskNumber',
         header: 'ID',
         cell: ({ row }) => (
-          <span className="text-[10px] font-mono text-muted-foreground">
+          <span className="text-xs font-mono text-muted-foreground">
             {projectPrefix ? `${projectPrefix}-${row.original.taskNumber}` : `#${row.original.taskNumber}`}
           </span>
         ),
@@ -137,7 +137,7 @@ export function TableView({ projectId, projectPrefix, onTaskClick }: TableViewPr
                 </Avatar>
               ))}
               {assignees.length > 3 && (
-                <span className="text-[9px] text-muted-foreground ml-1">+{assignees.length - 3}</span>
+                <span className="text-xs text-muted-foreground ml-1">+{assignees.length - 3}</span>
               )}
             </div>
           );
@@ -157,13 +157,13 @@ export function TableView({ projectId, projectPrefix, onTaskClick }: TableViewPr
               {labels.slice(0, 2).map((label) => (
                 <span
                   key={label._id}
-                  className="px-1.5 py-0.5 rounded text-[9px] font-medium"
+                  className="px-1.5 py-0.5 rounded text-xs font-medium"
                   style={{ backgroundColor: `${label.color}20`, color: label.color }}
                 >
                   {label.name}
                 </span>
               ))}
-              {labels.length > 2 && <span className="text-[9px] text-muted-foreground">+{labels.length - 2}</span>}
+              {labels.length > 2 && <span className="text-xs text-muted-foreground">+{labels.length - 2}</span>}
             </div>
           );
         },
@@ -248,7 +248,7 @@ export function TableView({ projectId, projectPrefix, onTaskClick }: TableViewPr
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
-                      className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+                      className="px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                       style={{ width: header.getSize() }}
                     >
                       {header.isPlaceholder ? null : (
