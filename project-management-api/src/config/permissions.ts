@@ -133,6 +133,7 @@ export enum SystemRole {
   DEVELOPER = 'developer',
   QA = 'qa',
   VIEWER = 'viewer',
+  CLIENT = 'client',
 }
 
 // ─── System Role Permission Mappings ─────────────────────────────────────────
@@ -482,6 +483,21 @@ export const SYSTEM_ROLE_PERMISSIONS: Record<SystemRole, Permission[]> = {
     CommentPermissions.READ,
     AttachmentPermissions.READ,
   ],
+
+  // External stakeholder — read access + comment on work
+  [SystemRole.CLIENT]: [
+    OrgPermissions.READ,
+    WorkspacePermissions.READ,
+    ProjectPermissions.READ,
+    TaskPermissions.READ,
+    SprintPermissions.READ,
+    MilestonePermissions.READ,
+    TeamPermissions.READ,
+    CommentPermissions.CREATE,
+    CommentPermissions.READ,
+    CommentPermissions.UPDATE,
+    AttachmentPermissions.READ,
+  ],
 };
 
 // ─── Human-readable Role Names ───────────────────────────────────────────────
@@ -495,6 +511,7 @@ export const SYSTEM_ROLE_NAMES: Record<SystemRole, string> = {
   [SystemRole.DEVELOPER]: 'Developer',
   [SystemRole.QA]: 'QA',
   [SystemRole.VIEWER]: 'Viewer',
+  [SystemRole.CLIENT]: 'Client',
 };
 
 // ─── Role Descriptions ───────────────────────────────────────────────────────
@@ -508,4 +525,5 @@ export const SYSTEM_ROLE_DESCRIPTIONS: Record<SystemRole, string> = {
   [SystemRole.DEVELOPER]: 'Work on assigned tasks. Can create tasks, update status, and log time.',
   [SystemRole.QA]: 'Test and verify work. Can create bug reports, update task status, and comment.',
   [SystemRole.VIEWER]: 'Read-only access to projects, tasks, and team information.',
+  [SystemRole.CLIENT]: 'External client access. Can view projects and tasks, and leave comments.',
 };

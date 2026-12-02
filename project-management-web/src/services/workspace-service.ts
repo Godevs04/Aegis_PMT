@@ -1,14 +1,18 @@
 import apiClient from './api-client';
 
 export interface WorkspaceMember {
+  _id?: string;
   userId: {
     _id: string;
     name: string;
     email: string;
     avatarUrl?: string;
   };
-  role: string;
-  joinedAt: string;
+  /** Legacy field; prefer roleId when present */
+  role?: string;
+  roleId?: string | { _id: string; name?: string; slug?: string };
+  joinedAt?: string;
+  status?: string;
 }
 
 export interface Workspace {
@@ -42,8 +46,13 @@ export const workspaceService = {
   /**
    * Invite a member to a workspace
    */
-  async inviteMember(workspaceId: string, email: string, role: string): Promise<void> {
-    await apiClient.post(`/workspaces/${workspaceId}/invite`, { email, role });
+  async inviteMember(
+    workspaceId: string,
+    email: string,
+    role: string
+  ): Promise<{ id: string; email: string; role: string; status: string; inviteUrl?: string }> {
+    const response = await apiClient.post(`/workspaces/${workspaceId}/invite`, { email, role });
+    return response.data.data;
   },
 
   /**

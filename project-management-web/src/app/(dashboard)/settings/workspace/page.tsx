@@ -12,6 +12,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { WORKSPACES_QUERY_KEY } from '@/hooks/use-workspaces';
 import { getApiErrorMessage } from '@/utils/api-error';
 import type { Workspace } from '@/services/workspace-service';
+import { InviteMemberPanel } from '@/features/workspaces/components/invite-member-panel';
 
 interface WorkspaceFormValues {
   name: string;
@@ -174,6 +175,8 @@ export default function WorkspaceSettingsPage() {
           </Button>
         </div>
       </form>
+
+      <InviteMemberPanel workspaceId={currentWorkspaceId} />
 
       {/* Danger Zone */}
       <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/5 space-y-4">

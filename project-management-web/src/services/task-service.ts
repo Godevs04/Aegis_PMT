@@ -75,6 +75,22 @@ export interface CreateTaskData {
   estimatedHours?: number;
 }
 
+/** Payload for PATCH /tasks/:id — IDs as strings (not populated objects) */
+export interface UpdateTaskData {
+  title?: string;
+  description?: unknown;
+  assignees?: string[];
+  statusId?: string;
+  priorityId?: string;
+  labels?: string[];
+  sprintId?: string | null;
+  milestoneId?: string | null;
+  dueDate?: string | null;
+  startDate?: string | null;
+  estimatedHours?: number | null;
+  tags?: string[];
+}
+
 export interface TaskFilters {
   workspaceId: string;
   projectId?: string;
@@ -130,7 +146,7 @@ export const taskService = {
   /**
    * Update task
    */
-  async updateTask(taskId: string, data: Partial<Task>): Promise<Task> {
+  async updateTask(taskId: string, data: UpdateTaskData): Promise<Task> {
     const response = await apiClient.patch(`/tasks/${taskId}`, data);
     return response.data.data;
   },

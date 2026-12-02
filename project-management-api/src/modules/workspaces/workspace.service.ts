@@ -137,7 +137,7 @@ export class WorkspaceService {
     invitedByUserId: string,
     email: string,
     roleSlug: string
-  ): Promise<IInvitation> {
+  ): Promise<IInvitation & { inviteUrl: string }> {
     const workspace = await this.repository.findWorkspaceById(workspaceId);
     if (!workspace) {
       throw new AppError('Workspace not found.', 404);
@@ -173,7 +173,7 @@ export class WorkspaceService {
       createdBy: invitedByUserId as any,
     });
 
-    // Send email with invitation link
+    // Send email with invitation link (sandbox logs when SMTP is unset)
     const inviteUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/invite/accept?token=${token}`;
     const subject = `Join ${workspace.name} Workspace - Aegis`;
     const text = `You have been invited to join the ${workspace.name} workspace on Aegis as a ${roleSlug}. Click here: ${inviteUrl}`;
@@ -192,7 +192,7 @@ export class WorkspaceService {
 
     await sendEmail({ to: email, subject, text, html });
 
-    return invitation;
+    return Object.assign(invitation, { inviteUrl });
   }
 
   /**

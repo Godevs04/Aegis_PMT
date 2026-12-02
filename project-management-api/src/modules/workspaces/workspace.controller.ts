@@ -79,12 +79,13 @@ export class WorkspaceController {
         res,
         statusCode: 200,
         success: true,
-        message: `Invitation email sent successfully to ${email}.`,
+        message: `Invitation created for ${email}.`,
         data: {
           id: invitation.id,
           email: invitation.email,
           role: invitation.role,
           status: invitation.status,
+          inviteUrl: invitation.inviteUrl,
         },
       });
     } catch (error) {

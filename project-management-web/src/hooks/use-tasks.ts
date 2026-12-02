@@ -1,5 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import taskService, { TaskFilters, CreateTaskData, Task } from '../services/task-service';
+import taskService, {
+  TaskFilters,
+  CreateTaskData,
+  UpdateTaskData,
+} from '../services/task-service';
 
 export const TASKS_QUERY_KEY = 'tasks';
 export const STATUSES_QUERY_KEY = 'task-statuses';
@@ -81,7 +85,7 @@ export function useUpdateTaskMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ taskId, data }: { taskId: string; data: Partial<Task> }) =>
+    mutationFn: ({ taskId, data }: { taskId: string; data: UpdateTaskData }) =>
       taskService.updateTask(taskId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [TASKS_QUERY_KEY] });

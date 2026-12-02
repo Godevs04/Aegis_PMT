@@ -23,6 +23,8 @@ import {
 } from '@/components/ui/select';
 import { useCreateTaskMutation, useStatusesQuery, usePrioritiesQuery } from '@/hooks/use-tasks';
 import { useProjectsQuery } from '@/hooks/use-projects';
+import { useSprintsQuery } from '@/hooks/use-sprints';
+import { useWorkspaceMembersQuery } from '@/hooks/use-workspaces';
 import { useWorkspaceStore } from '@/store/workspace-store';
 
 interface CreateTaskDialogProps {
@@ -51,7 +53,13 @@ function CreateTaskForm({
   const [statusId, setStatusId] = useState(defaultStatusId || '');
   const [priorityId, setPriorityId] = useState('');
   const [dueDate, setDueDate] = useState('');
+  const [sprintId, setSprintId] = useState('');
+  const [assigneeId, setAssigneeId] = useState('');
   const [error, setError] = useState<string | null>(null);
+
+  const resolvedProjectId = projectId || defaultProjectId || '';
+  const { data: sprints } = useSprintsQuery(resolvedProjectId || null, currentWorkspaceId);
+  const { data: members } = useWorkspaceMembersQuery(currentWorkspaceId);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,8 +71,8 @@ function CreateTaskForm({
       setError('Title is required.');
       return;
     }
-    const resolvedProjectId = projectId || defaultProjectId;
-    if (!resolvedProjectId) {
+    const project = projectId || defaultProjectId;
+    if (!project) {
       setError('Please select a project.');
       return;
     }
@@ -73,11 +81,13 @@ function CreateTaskForm({
       const task = await createMutation.mutateAsync({
         title: title.trim(),
         description: description.trim() || undefined,
-        projectId: resolvedProjectId,
+        projectId: project,
         workspaceId: currentWorkspaceId,
         statusId: statusId || undefined,
         priorityId: priorityId || undefined,
         dueDate: dueDate || undefined,
+        sprintId: sprintId || undefined,
+        assignees: assigneeId ? [assigneeId] : undefined,
       });
       onOpenChange(false);
       onCreated?.(task._id);
@@ -171,14 +181,62 @@ function CreateTaskForm({
         </div>
       </div>
 
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-1.5">
+          <Label htmlFor="task-due">Due date</Label>
+          <Input
+            id="task-due"
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label>Sprint</Label>
+          <Select
+            value={sprintId || '__none__'}
+            onValueChange={(v) => setSprintId(v === '__none__' ? '' : v)}
+            disabled={!resolvedProjectId}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder={resolvedProjectId ? 'No sprint' : 'Pick project first'} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">No sprint</SelectItem>
+              {(sprints || [])
+                .filter((s) => s.status === 'planning' || s.status === 'active')
+                .map((s) => (
+                  <SelectItem key={s._id} value={s._id}>
+                    {s.name}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
       <div className="space-y-1.5">
-        <Label htmlFor="task-due">Due date</Label>
-        <Input
-          id="task-due"
-          type="date"
-          value={dueDate}
-          onChange={(e) => setDueDate(e.target.value)}
-        />
+        <Label>Assignee</Label>
+        <Select
+          value={assigneeId || '__none__'}
+          onValueChange={(v) => setAssigneeId(v === '__none__' ? '' : v)}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Unassigned" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__none__">Unassigned</SelectItem>
+            {(members || []).map((m) => {
+              const user = m.userId;
+              if (!user?._id) return null;
+              return (
+                <SelectItem key={user._id} value={user._id}>
+                  {user.name}
+                </SelectItem>
+              );
+            })}
+          </SelectContent>
+        </Select>
       </div>
 
       <DialogFooter>

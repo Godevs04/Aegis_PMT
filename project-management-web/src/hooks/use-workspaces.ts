@@ -45,3 +45,27 @@ export function useWorkspaceMembersQuery(workspaceId: string | null) {
     enabled: !!workspaceId,
   });
 }
+
+/**
+ * Invite a member to the current workspace by email
+ */
+export function useInviteWorkspaceMemberMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      workspaceId,
+      email,
+      role,
+    }: {
+      workspaceId: string;
+      email: string;
+      role: string;
+    }) => workspaceService.inviteMember(workspaceId, email, role),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: [WORKSPACE_MEMBERS_QUERY_KEY, variables.workspaceId],
+      });
+    },
+  });
+}

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UserRole } from '../../config/roles';
+import { SystemRole } from '../../config/permissions';
 
 export const createWorkspaceSchema = z.object({
   body: z.object({
@@ -11,12 +11,22 @@ export const createWorkspaceSchema = z.object({
   }),
 });
 
+const inviteableRoles = [
+  SystemRole.WORKSPACE_ADMIN,
+  SystemRole.PROJECT_MANAGER,
+  SystemRole.TEAM_LEAD,
+  SystemRole.DEVELOPER,
+  SystemRole.QA,
+  SystemRole.VIEWER,
+  SystemRole.CLIENT,
+] as const;
+
 export const inviteMemberSchema = z.object({
   body: z.object({
     email: z
       .string({ required_error: 'Member email is required' })
       .email('Invalid email address'),
-    role: z.nativeEnum(UserRole, {
+    role: z.enum(inviteableRoles, {
       errorMap: () => ({ message: 'Invalid member role provided' }),
     }),
   }),

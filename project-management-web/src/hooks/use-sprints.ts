@@ -67,3 +67,27 @@ export function useDeleteSprintMutation() {
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: [SPRINTS_QUERY_KEY] }); },
   });
 }
+
+export function useAddTasksToSprintMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sprintId, taskIds }: { sprintId: string; taskIds: string[] }) =>
+      sprintService.addTasks(sprintId, taskIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [SPRINTS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+    },
+  });
+}
+
+export function useRemoveTasksFromSprintMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sprintId, taskIds }: { sprintId: string; taskIds: string[] }) =>
+      sprintService.removeTasks(sprintId, taskIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [SPRINTS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+    },
+  });
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, Lock, Mail, Eye, EyeOff } from 'lucide-react';
@@ -15,6 +15,8 @@ import { getApiErrorMessage } from '@/utils/api-error';
 
 export function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextPath = searchParams.get('next');
   const setAuth = useAuthStore((state) => state.setAuth);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +47,13 @@ export function LoginForm() {
 
       const { accessToken, user } = response.data.data;
       setAuth(user, accessToken);
+
+      // Prefer deep-link (e.g. invite accept) when provided
+      if (nextPath && nextPath.startsWith('/')) {
+        router.push(nextPath);
+        router.refresh();
+        return;
+      }
 
       // Route by onboarding status so returning users skip profile/org screens
       try {

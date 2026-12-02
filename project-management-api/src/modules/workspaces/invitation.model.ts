@@ -1,11 +1,12 @@
 import { Schema, model, Document } from 'mongoose';
-import { UserRole } from '../../config/roles';
+import { SystemRole } from '../../config/permissions';
 
 export interface IInvitation extends Document {
   email: string;
   workspaceId: Schema.Types.ObjectId;
   invitedBy: Schema.Types.ObjectId;
-  role: UserRole;
+  /** System role slug (e.g. developer, workspace_admin) */
+  role: string;
   token: string;
   status: 'pending' | 'accepted' | 'declined';
   expiresAt: Date;
@@ -26,7 +27,7 @@ const invitationSchema = new Schema<IInvitation>(
       trim: true,
       lowercase: true,
       match: [
-        /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         'Please provide a valid email address',
       ],
     },
@@ -42,8 +43,8 @@ const invitationSchema = new Schema<IInvitation>(
     },
     role: {
       type: String,
-      enum: Object.values(UserRole),
-      default: UserRole.DEVELOPER,
+      enum: Object.values(SystemRole),
+      default: SystemRole.DEVELOPER,
     },
     token: {
       type: String,

@@ -25,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Task } from '@/services/task-service';
+import { UpdateTaskData } from '@/services/task-service';
 import commentService from '@/services/comment-service';
 import {
   useTaskQuery,
@@ -35,6 +35,8 @@ import {
   useDeleteTaskMutation,
   useSubtasksQuery,
 } from '@/hooks/use-tasks';
+import { useSprintsQuery } from '@/hooks/use-sprints';
+import { useWorkspaceMembersQuery } from '@/hooks/use-workspaces';
 import { useWorkspaceStore } from '@/store/workspace-store';
 
 interface TaskDetailSheetProps {
@@ -57,6 +59,10 @@ function TaskDetailBody({
   const { data: subtasks } = useSubtasksQuery(taskId);
   const updateMutation = useUpdateTaskMutation();
   const deleteMutation = useDeleteTaskMutation();
+  const projectIdForSprint =
+    typeof task?.projectId === 'object' ? task.projectId?._id : task?.projectId;
+  const { data: sprints } = useSprintsQuery(projectIdForSprint || null, currentWorkspaceId);
+  const { data: members } = useWorkspaceMembersQuery(currentWorkspaceId);
 
   const [titleDraft, setTitleDraft] = useState<string | null>(null);
   const [descriptionDraft, setDescriptionDraft] = useState<string | null>(null);
@@ -84,25 +90,43 @@ function TaskDetailBody({
     typeof task?.statusId === 'object' ? task.statusId?._id : task?.statusId;
   const priorityId =
     typeof task?.priorityId === 'object' ? task.priorityId?._id : task?.priorityId;
+  const currentSprintId =
+    typeof task?.sprintId === 'object' && task?.sprintId
+      ? (task.sprintId as { _id: string })._id
+      : task?.sprintId || '';
 
   const handleSaveTitle = () => {
     if (!title.trim() || title === task?.title) return;
-    updateMutation.mutate({ taskId, data: { title: title.trim() } as Partial<Task> });
+    updateMutation.mutate({ taskId, data: { title: title.trim() } });
     setTitleDraft(null);
   };
 
   const handleStatusChange = (value: string) => {
-    updateMutation.mutate({ taskId, data: { statusId: value } as Partial<Task> });
+    updateMutation.mutate({ taskId, data: { statusId: value } });
   };
 
   const handlePriorityChange = (value: string) => {
-    updateMutation.mutate({ taskId, data: { priorityId: value } as Partial<Task> });
+    updateMutation.mutate({ taskId, data: { priorityId: value } });
   };
 
   const handleDueDateChange = (value: string) => {
+    const data: UpdateTaskData = { dueDate: value || null };
+    updateMutation.mutate({ taskId, data });
+  };
+
+  const handleSprintChange = (value: string) => {
     updateMutation.mutate({
       taskId,
-      data: { dueDate: value || undefined } as Partial<Task>,
+      data: { sprintId: value === '__none__' ? null : value },
+    });
+  };
+
+  const handleAssigneeChange = (value: string) => {
+    updateMutation.mutate({
+      taskId,
+      data: {
+        assignees: value === '__none__' ? [] : [value],
+      },
     });
   };
 
@@ -202,19 +226,62 @@ function TaskDetailBody({
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <Label className="text-xs text-muted-foreground">Due date</Label>
-          <Input
-            type="date"
-            value={task.dueDate ? task.dueDate.slice(0, 10) : ''}
-            onChange={(e) => handleDueDateChange(e.target.value)}
-          />
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1.5">
+            <Label className="text-xs text-muted-foreground">Due date</Label>
+            <Input
+              type="date"
+              value={task.dueDate ? task.dueDate.slice(0, 10) : ''}
+              onChange={(e) => handleDueDateChange(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs text-muted-foreground">Sprint</Label>
+            <Select
+              value={currentSprintId || '__none__'}
+              onValueChange={handleSprintChange}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="No sprint" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__none__">No sprint</SelectItem>
+                {(sprints || [])
+                  .filter((s) => s.status === 'planning' || s.status === 'active' || s._id === currentSprintId)
+                  .map((s) => (
+                    <SelectItem key={s._id} value={s._id}>
+                      {s.name}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
-        {task.assignees?.length > 0 && (
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Assignees</Label>
-            <div className="flex flex-wrap gap-2">
+        <div className="space-y-1.5">
+          <Label className="text-xs text-muted-foreground">Assignee</Label>
+          <Select
+            value={task.assignees?.[0]?._id || '__none__'}
+            onValueChange={handleAssigneeChange}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Unassigned" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">Unassigned</SelectItem>
+              {(members || []).map((m) => {
+                const user = m.userId;
+                if (!user?._id) return null;
+                return (
+                  <SelectItem key={user._id} value={user._id}>
+                    {user.name}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+          {task.assignees?.length > 0 ? (
+            <div className="mt-2 flex flex-wrap gap-2">
               {task.assignees.map((a) => (
                 <div
                   key={a._id}
@@ -222,14 +289,14 @@ function TaskDetailBody({
                 >
                   <Avatar className="h-5 w-5">
                     <AvatarImage src={a.avatarUrl} />
-                    <AvatarFallback className="text-[9px]">{a.name?.charAt(0)}</AvatarFallback>
+                    <AvatarFallback className="text-xs">{a.name?.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <span className="text-xs">{a.name}</span>
                 </div>
               ))}
             </div>
-          </div>
-        )}
+          ) : null}
+        </div>
 
         {task.labels?.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
@@ -254,7 +321,7 @@ function TaskDetailBody({
               if (descriptionDraft === null) return;
               updateMutation.mutate({
                 taskId,
-                data: { description: descriptionDraft } as Partial<Task>,
+                data: { description: descriptionDraft },
               });
               setDescriptionDraft(null);
             }}
